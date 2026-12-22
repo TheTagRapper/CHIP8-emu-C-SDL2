@@ -1,0 +1,3 @@
+[submodule "libs/Unity_External/Unity"]
+	path = libs/Unity_External/Unity
+	url = git@github.com:ThrowTheSwitch/Unity.git

@@ -2,7 +2,11 @@
 
 typedef enum  {
 	OK,
+
+	// memory.c
 	NO_MEM_AVAILABLE,
+
+	// Vx.c
 	NO_VX_AVAILABLE,
 
 	// ROM_loader.c

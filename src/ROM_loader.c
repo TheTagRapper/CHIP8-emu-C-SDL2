@@ -2,17 +2,17 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#include "error.h"
+#include "errors.h"
 
-ERROR_T load_ROM(uint8_t* mem_pointer, char[] file_name, size_t name_length)
+ERROR_T load_ROM(uint8_t* mem_pointer, char file_name[], size_t name_length)
 {
 	FILE* fptr = fopen(file_name, "rb");
 	if (!fptr) return FILE_DOESNT_EXIST;
 
 	// Checking that program can fit in ROM
 	uint8_t* safe_buffer = mem_pointer + 0x200;
-	fseek(fp, 0L, SEEK_END);
-	long sz = ftell(fptr_size_det);
+	fseek(fptr, 0L, SEEK_END);
+	long sz = ftell(fptr);
 	if (sz == -1L)
 	{
 		fclose(fptr);
@@ -24,7 +24,7 @@ ERROR_T load_ROM(uint8_t* mem_pointer, char[] file_name, size_t name_length)
 	if (sz > 4096 - 0x200)
 	{
 		fclose(fptr);
-		return FILE_TOO_LARGE FOR_RAM;
+		return FILE_TOO_LARGE_FOR_RAM;
 	}
 
 	// Now safe so can load
